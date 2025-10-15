@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>प्रोडक्ट बदलें - एडमिन</title>
+</head>
+<body>
+    <h1>प्रोडक्ट बदलें</h1>
+    <p><a href="/admin/dashboard">डैशबोर्ड पर वापस जाएँ</a></p>
+
+    <form action="/admin/edit-product/<%= product.id %>" method="POST">
+        <input type="hidden" name="id" value="<%= product.id %>"> 
+
+        <label for="name">उत्पाद का नाम:</label><br>
+        <input type="text" id="name" name="name" value="<%= product.name %>" required><br><br>
+
+        <label for="price">कीमत:</label><br>
+        <input type="number" id="price" name="price" value="<%= product.price %>" required><br><br>
+
+        <label for="description">विवरण:</label><br>
+        <textarea id="description" name="description" rows="4" cols="50" required><%= product.description %></textarea><br><br>
+
+        <label for="image">छवि URL:</label><br>
+        <input type="url" id="image" name="image" value="<%= product.image %>" required><br><br>
+        
+        <p>वर्तमान छवि:</p>
+        <img src="<%= product.image %>" alt="<%= product.name %>" style="max-width: 150px; height: auto;"><br><br>
+
+        <button type="submit">प्रोडक्ट अपडेट करें</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नया प्रोडक्ट जोड़ें</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); max-width: 600px; margin: auto; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        a { margin-right: 15px; text-decoration: none; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>नया प्रोडक्ट जोड़ें</h1>
+        <a href="/admin/dashboard">डैशबोर्ड पर वापस जाएँ</a>
+        <hr>
+
+        <form action="/admin/add-product" method="POST">
+            <label for="name">प्रोडक्ट का नाम:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="price">कीमत (₹):</label>
+            <input type="number" id="price" name="price" required min="1">
+            
+            <label for="description">विवरण:</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+
+            <label for="image">इमेज फ़ाइल का नाम (जैसे: new_shoe.jpg):</label>
+            <input type="text" id="image" name="image" required>
+            
+            <button type="submit">प्रोडक्ट सेव करें</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>सभी प्रोडक्ट्स देखें - एडमिन</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+            text-align: left;
+        }
+        img {
+            max-width: 100px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>सभी प्रोडक्ट्स</h1>
+    <p><a href="/admin/dashboard">डैशबोर्ड पर वापस जाएँ</a></p>
+
+    <% if (products && products.length > 0) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>नाम</th>
+                    <th>कीमत</th>
+                    <th>विवरण</th>
+                    <th>छवि</th>
+                    <th>कार्यवाई</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(function(product) { %>
+                    <tr>
+                        <td><%= product.id %></td>
+                        <td><%= product.name %></td>
+                        <td>₹<%= product.price %></td>
+                        <td><%= product.description.substring(0, 50) %>...</td>
+                        <td><img src="<%= product.image %>" alt="<%= product.name %>"></td>
+                        <td>
+                            <a href="/admin/edit-product/<%= product.id %>">
+                                <button type="button">बदलें (Edit)</button>
+                            </a>
+
+                            <form action="/admin/delete-product/<%= product.id %>" method="POST" style="display:inline;">
+                                <button type="submit" onclick="return confirm('क्या आप वाकई इस प्रोडक्ट को हटाना चाहते हैं?');">हटाएँ (Delete)</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>अभी कोई प्रोडक्ट मौजूद नहीं है।</p>
+    <% } %>
+</body>
+</html>
